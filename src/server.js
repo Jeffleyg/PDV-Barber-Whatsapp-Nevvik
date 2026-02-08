@@ -53,9 +53,22 @@ app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
   console.log(`Acesse: http://localhost:${PORT}`);
   
-  // Initialize WhatsApp bot
+  // Initialize WhatsApp bot (with error handling)
   console.log('Inicializando WhatsApp Bot...');
-  whatsappService.initialize();
+  try {
+    whatsappService.initialize();
+  } catch (error) {
+    console.error('Erro ao inicializar WhatsApp:', error.message);
+    console.log('O servidor continuará funcionando sem WhatsApp. A interface web está disponível.');
+  }
+});
+
+// Handle uncaught exceptions to keep server running
+process.on('uncaughtException', (error) => {
+  console.error('Erro não tratado:', error.message);
+  if (error.message.includes('ERR_NAME_NOT_RESOLVED') || error.message.includes('whatsapp')) {
+    console.log('WhatsApp não disponível. O servidor continua funcionando normalmente.');
+  }
 });
 
 module.exports = app;
