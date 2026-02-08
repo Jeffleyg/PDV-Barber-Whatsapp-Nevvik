@@ -178,6 +178,16 @@ O sistema usa SQLite para armazenamento local. O banco de dados é criado automa
 - Proteção contra SQL injection (prepared statements)
 - Verificação de propriedade nos agendamentos (cliente só acessa seus próprios dados)
 
+### Considerações de Produção
+
+Para ambientes de produção, recomenda-se:
+- Implementar rate limiting nos endpoints da API
+- Usar HTTPS para todas as conexões
+- Implementar autenticação e autorização para a interface administrativa
+- Adicionar logging estruturado para auditoria
+- Usar variáveis de ambiente para configurações sensíveis
+- Implementar backup automático do banco de dados
+
 ## 🐛 Solução de Problemas
 
 ### QR Code não aparece
